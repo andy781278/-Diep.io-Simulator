@@ -1,0 +1,132 @@
+[gd_scene load_steps=5 format=3 uid="uid://d3v4mnh37x8f"]
+
+[ext_resource type="Script" path="res://main.gd" id="1_qx4do"]
+[ext_resource type="Script" path="res://player.gd" id="1_t6qfm"]
+[ext_resource type="Theme" uid="uid://doa81mmer8qyg" path="res://theme.tres" id="2_mdjqb"]
+[ext_resource type="Script" path="res://gui.gd" id="2_yhrpk"]
+
+[node name="main" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_qx4do")
+
+[node name="gui" type="CanvasLayer" parent="."]
+script = ExtResource("2_yhrpk")
+
+[node name="items" type="VBoxContainer" parent="gui"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -74.0
+offset_right = 283.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="info" type="Label" parent="gui/items"]
+self_modulate = Color(0.0627451, 0.113725, 0.0196078, 1)
+layout_mode = 2
+mouse_filter = 1
+theme = ExtResource("2_mdjqb")
+text = "Information"
+vertical_alignment = 1
+
+[node name="generalinfo" type="VBoxContainer" parent="gui"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -139.0
+offset_top = -74.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="time" type="Label" parent="gui/generalinfo"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("2_mdjqb")
+text = "00:00"
+
+[node name="leaderboards" type="HBoxContainer" parent="gui"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+mouse_filter = 2
+alignment = 1
+
+[node name="rank" type="VBoxContainer" parent="gui/leaderboards"]
+layout_mode = 2
+alignment = 1
+
+[node name="rankbtn" type="Button" parent="gui/leaderboards/rank"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme = ExtResource("2_mdjqb")
+text = "Rank"
+
+[node name="names" type="VBoxContainer" parent="gui/leaderboards"]
+layout_mode = 2
+alignment = 1
+
+[node name="stat" type="VBoxContainer" parent="gui/leaderboards"]
+layout_mode = 2
+alignment = 1
+
+[node name="statopt" type="OptionButton" parent="gui/leaderboards/stat"]
+layout_mode = 2
+theme = ExtResource("2_mdjqb")
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+alignment = 1
+selected = 0
+item_count = 10
+popup/item_0/text = "Power"
+popup/item_1/text = "Level"
+popup/item_1/id = 1
+popup/item_2/text = "Size"
+popup/item_2/id = 2
+popup/item_3/text = "Health"
+popup/item_3/id = 3
+popup/item_4/text = "Speed"
+popup/item_4/id = 4
+popup/item_5/text = "Attack Speed"
+popup/item_5/id = 5
+popup/item_6/text = "Accuracy"
+popup/item_6/id = 6
+popup/item_7/text = "Strength"
+popup/item_7/id = 7
+popup/item_8/text = "Courage"
+popup/item_8/id = 8
+popup/item_9/text = "Orientation"
+popup/item_9/id = 9
+
+[node name="player" type="CharacterBody2D" parent="."]
+process_mode = 3
+visible = false
+motion_mode = 1
+script = ExtResource("1_t6qfm")
+
+[node name="camera" type="Camera2D" parent="player"]
+
+[node name="circles" type="Node" parent="."]
+process_mode = 1
+
+[node name="walls" type="Node" parent="."]
+process_mode = 1
+
+[node name="bullets" type="Node" parent="."]
+process_mode = 1
+
+[node name="spawntimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="count" type="Timer" parent="."]
+autostart = true
+
+[connection signal="pressed" from="gui/leaderboards/rank/rankbtn" to="gui" method="_on_rankbtn_pressed"]
+[connection signal="timeout" from="spawntimer" to="." method="_on_spawntimer_timeout"]
+[connection signal="timeout" from="count" to="." method="_on_count_timeout"]

@@ -1,0 +1,178 @@
+[gd_scene load_steps=12 format=3 uid="uid://dbdlffq3q4evs"]
+
+[ext_resource type="Script" path="res://circles/cirBlue.gd" id="1_rc643"]
+
+[sub_resource type="Gradient" id="Gradient_j383l"]
+resource_local_to_scene = true
+offsets = PackedFloat32Array(0.168317, 1)
+colors = PackedColorArray(0.899806, 0.841539, 0.671551, 1, 0.529067, 0.529067, 0.529067, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kg7i4"]
+resource_local_to_scene = true
+gradient = SubResource("Gradient_j383l")
+width = 40
+height = 25
+fill_to = Vector2(1, 0.0243902)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_psb5l"]
+resource_local_to_scene = true
+radius = 30.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ual2c"]
+radius = 300.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7u8ss"]
+radius = 350.0
+height = 1400.0
+
+[sub_resource type="SystemFont" id="SystemFont_cscx3"]
+font_names = PackedStringArray("Comic Sans MS")
+oversampling = 3.0
+
+[sub_resource type="Theme" id="Theme_dmkvf"]
+default_font = SubResource("SystemFont_cscx3")
+default_font_size = 30
+
+[sub_resource type="Animation" id="Animation_pfrjk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("barrel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(40, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_j0uge"]
+resource_name = "shoot"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("barrel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.5),
+"transitions": PackedFloat32Array(1, 1, 0.378929),
+"update": 0,
+"values": [Vector2(40, 0), Vector2(25, 0), Vector2(40, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5bbuu"]
+_data = {
+"RESET": SubResource("Animation_pfrjk"),
+"shoot": SubResource("Animation_j0uge")
+}
+
+[node name="circle" type="CharacterBody2D" groups=["circle"]]
+input_pickable = true
+motion_mode = 1
+script = ExtResource("1_rc643")
+
+[node name="bulspawn" type="Node2D" parent="."]
+position = Vector2(60, 0)
+
+[node name="barrel" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(40, 0)
+scale = Vector2(1, 0.995076)
+texture = SubResource("GradientTexture2D_kg7i4")
+
+[node name="collider" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_psb5l")
+
+[node name="sight" type="Area2D" parent="."]
+
+[node name="collider" type="CollisionPolygon2D" parent="sight"]
+scale = Vector2(1.3, 1.3)
+polygon = PackedVector2Array(0, 0, 0, -85, 100, -250, 650, -550, 650, 550, 100, 250, 0, 85)
+
+[node name="collider2" type="CollisionShape2D" parent="sight"]
+shape = SubResource("CircleShape2D_ual2c")
+
+[node name="collider3" type="CollisionShape2D" parent="sight"]
+position = Vector2(850, 0)
+shape = SubResource("CapsuleShape2D_7u8ss")
+
+[node name="collideray" type="RayCast2D" parent="."]
+modulate = Color(0.984314, 0, 0.984314, 1)
+target_position = Vector2(0, 0)
+
+[node name="rays" type="Node2D" parent="."]
+
+[node name="rayllll" type="RayCast2D" parent="rays"]
+modulate = Color(0.984314, 0, 0.984314, 1)
+target_position = Vector2(0, -40)
+
+[node name="raylll" type="RayCast2D" parent="rays"]
+modulate = Color(0.984314, 0, 0.984314, 1)
+target_position = Vector2(40, -40)
+
+[node name="rayll" type="RayCast2D" parent="rays"]
+modulate = Color(0.984314, 0, 0.984314, 1)
+target_position = Vector2(75, -30)
+
+[node name="rayl" type="RayCast2D" parent="rays"]
+modulate = Color(0.984314, 0, 0.984314, 1)
+target_position = Vector2(95, -10)
+
+[node name="rayr" type="RayCast2D" parent="rays"]
+modulate = Color(0.984314, 0, 0.984314, 1)
+target_position = Vector2(95, 10)
+
+[node name="rayrr" type="RayCast2D" parent="rays"]
+modulate = Color(0.984314, 0, 0.984314, 1)
+target_position = Vector2(75, 30)
+
+[node name="rayrrr" type="RayCast2D" parent="rays"]
+modulate = Color(0.984314, 0, 0.984314, 1)
+target_position = Vector2(40, 40)
+
+[node name="rayrrrr" type="RayCast2D" parent="rays"]
+modulate = Color(0.984314, 0, 0.984314, 1)
+target_position = Vector2(0, 40)
+
+[node name="name" type="Label" parent="."]
+self_modulate = Color(1, 1, 1, 0.7)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.5
+offset_top = -13.0
+offset_right = 23.5
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_dmkvf")
+text = "Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="walktimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="shoottimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="strafetimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="animation" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_5bbuu")
+}
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="body_entered" from="sight" to="." method="_on_sight_body_entered"]
+[connection signal="body_exited" from="sight" to="." method="_on_sight_body_exited"]
+[connection signal="timeout" from="walktimer" to="." method="_on_walktimer_timeout"]
